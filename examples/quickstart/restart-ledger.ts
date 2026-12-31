@@ -4,7 +4,7 @@
  *
  * `useRunningLedger` lets the script attach to the existing named container.
  * Once attached, the script uses the exposed Docker container handle to issue
- * the restart and then re-attaches so `StellarTestLedger` can wait for all
+ * the restart and then re-attaches so `Quickstart` can wait for all
  * enabled services to be healthy again.
  *
  * Run with: deno task ledger:restart

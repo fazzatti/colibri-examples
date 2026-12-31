@@ -1,17 +1,30 @@
 {
-  "license": "MIT",
-  "publish": {
-    "include": ["./**/*.ts", "./README.md", "./LICENSE", "./deno.json"]
+  "imports": {
+    "@colibri/core": "jsr:@colibri/core@3.0.2",
+    "@colibri/test-tooling": "jsr:@colibri/test-tooling@3.1.0",
+    "stellar-sdk": "npm:@stellar/stellar-sdk@17.5.0"
   },
   "tasks": {
-    "test": "deno test -A ./ledger.integration.test.ts",
-    "ledger:start": "deno run -A ./start-ledger.ts",
-    "ledger:start:log": "deno run -A ./start-ledger.ts --logs",
-    "ledger:transactions": "deno run -A ./run-transactions.ts",
-    "ledger:transactions:log": "deno run -A ./run-transactions.ts --logs",
-    "ledger:restart": "deno run -A ./restart-ledger.ts",
-    "ledger:restart:log": "deno run -A ./restart-ledger.ts --logs",
-    "ledger:stop": "deno run -A ./stop-ledger.ts",
-    "ledger:stop:log": "deno run -A ./stop-ledger.ts --logs"
+    "accounts": "deno run --frozen ./accounts.ts",
+    "payment": "deno run --frozen --allow-net=127.0.0.1 ./payment.ts",
+    "queue": "deno run --frozen ./queue.ts",
+    "rpc": "deno run --frozen --allow-net=127.0.0.1 ./rpc.ts",
+    "time": "deno run --frozen ./time.ts",
+    "expiry": "deno run --frozen ./expiry.ts",
+    "failure": "deno run --frozen --allow-net=127.0.0.1 ./failure.ts",
+    "fork": "deno run --frozen --allow-net=127.0.0.1 ./fork.ts",
+    "snapshot": "deno run --frozen --allow-read=.output --allow-write=.output ./snapshot.ts",
+    "trustline": "deno run --frozen --allow-net=127.0.0.1 ./trustline.ts",
+    "history": "deno run --frozen ./history.ts",
+    "test": "deno test --frozen ./lost-response.test.ts",
+    "surge": "deno run --frozen ./surge.ts",
+    "settings": "deno run --frozen ./settings.ts",
+    "counter": "deno run --frozen --allow-net=127.0.0.1 --allow-read=../contract-bindings/contract/counter.wasm ./counter.ts",
+    "events": "deno run --frozen --allow-net=127.0.0.1 --allow-read=../contract-bindings/contract/counter.wasm ./events.ts",
+    "resources": "deno run --frozen --allow-net=127.0.0.1 --allow-read=../contract-bindings/contract/counter.wasm ./resources.ts",
+    "archive": "deno run --frozen --allow-net=127.0.0.1 ./archive.ts",
+    "fixtures": "deno run --frozen --allow-net=127.0.0.1 --allow-read=../contract-bindings/contract/counter.wasm ./fixtures.ts",
+    "custom-wasm": "deno run --frozen --allow-read ./custom-wasm.ts",
+    "check": "deno check --frozen ./*.ts"
   }
 }

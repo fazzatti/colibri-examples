@@ -1,7 +1,7 @@
 /**
  * Stops the reusable ledger container.
  *
- * `useRunningLedger` is intentionally non-owning, so `StellarTestLedger#stop()`
+ * `useRunningLedger` is intentionally non-owning, so `Quickstart#stop()`
  * becomes a no-op for attached ledgers. This script shows the companion
  * pattern: attach to the named running ledger, grab the Docker container with
  * `getContainer()`, and then issue the stop directly on that container.

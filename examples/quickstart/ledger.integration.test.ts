@@ -1,6 +1,6 @@
 /**
- * This subproject intentionally teaches TESTING. The other lessons are runnable
- * examples, not test suites. Docker must be running before starting this file.
+ * Test a Colibri client against Stellar Quickstart. Docker must be running
+ * before this suite can start a disposable network.
  */
 import { assertEquals, assertExists } from "@std/assert";
 import { afterAll, beforeAll, describe, it } from "@std/testing/bdd";
@@ -10,12 +10,15 @@ import {
   LocalSigner,
   NetworkConfig,
 } from "@colibri/core";
-import { QuickstartImageTags, StellarTestLedger } from "@colibri/test-tooling";
+import {
+  Quickstart,
+  QuickstartImageTags,
+} from "@colibri/test-tooling/quickstart";
 import { Asset, Operation } from "stellar-sdk";
 
 // Keep the actual test-tooling API visible. A unique name avoids colliding with
 // the optional long-lived ledger managed by the other files in this directory.
-const ledger = new StellarTestLedger({
+const ledger = new Quickstart({
   containerName: `colibri-example-test-${crypto.randomUUID().slice(0, 8)}`,
   containerImageVersion: QuickstartImageTags.LATEST,
   logLevel: "warn",

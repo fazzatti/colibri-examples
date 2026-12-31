@@ -1,5 +1,5 @@
 /**
- * Starts a reusable local Stellar Test Ledger container.
+ * Starts a reusable local Stellar Quickstart container.
  *
  * This variation is useful when you want a long-lived local Quickstart
  * container for exploration. It enables Lab and the embedded transaction
@@ -39,7 +39,7 @@ if (streamingLogs) {
 }
 
 containerLog(
-  "Starting the reusable Stellar Test Ledger container...",
+  "Starting the reusable Stellar Quickstart container...",
 );
 
 /**
