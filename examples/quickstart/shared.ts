@@ -1,6 +1,6 @@
 /**
  * Support for the optional reusable-ledger lifecycle and log-forwarding tasks.
- * The introductory ledger.integration.test.ts uses StellarTestLedger directly.
+ * The introductory ledger.integration.test.ts uses Quickstart directly.
  */
 import { assertExists } from "@std/assert";
 import {
@@ -11,13 +11,13 @@ import {
 import {
   type LoggerLike,
   type LogLevelDesc,
+  Quickstart,
   QuickstartImageTags,
   QuickstartServices,
-  StellarTestLedger,
-} from "@colibri/test-tooling";
+} from "@colibri/test-tooling/quickstart";
 
 /**
- * Fixed container name used by the long-lived reusable ledger tasks.
+ * Keep the original name so existing reusable containers remain reachable.
  */
 export const REUSABLE_LEDGER_NAME = "colibri-stellar-test-ledger-reusable";
 
@@ -47,18 +47,18 @@ const DOCKER_LOG_HEADER_LENGTH = 8;
  */
 export const createContainerLog = (scope: string) => {
   return (message: string): void => {
-    console.log(`[stellar-test-ledger:${scope}] ${message}`);
+    console.log(`[quickstart:${scope}] ${message}`);
   };
 };
 
 /**
- * Creates a logger compatible with `StellarTestLedger`.
+ * Creates a logger compatible with `Quickstart`.
  *
  * This is used by the `:log` task variants so both lifecycle messages and the
  * forwarded container logs show up with the same example prefix.
  */
 export const createLedgerLogger = (scope: string): LoggerLike => {
-  const prefix = `[stellar-test-ledger:${scope}]`;
+  const prefix = `[quickstart:${scope}]`;
 
   return {
     error: (...msg: unknown[]) => console.error(prefix, ...msg),
@@ -88,7 +88,7 @@ export const createReusableLedger = ({
   logger,
   logLevel = DEFAULT_LOG_LEVEL,
 }: ReusableLedgerOptions = {}) => {
-  return new StellarTestLedger({
+  return new Quickstart({
     containerName: REUSABLE_LEDGER_NAME,
     containerImageVersion: QuickstartImageTags.LATEST,
     enabledServices: REUSABLE_LEDGER_ENABLED_SERVICES,
@@ -351,7 +351,7 @@ const formatContainerLogLine = (message: string): string[] => {
  * script performs its work.
  *
  * This is used by the attach-based `:log` variants because `emitContainerLogs`
- * only auto-attaches when the current `StellarTestLedger` instance creates the
+ * only auto-attaches when the current `Quickstart` instance creates the
  * container itself.
  */
 export const followReusableLedgerLogs = async (

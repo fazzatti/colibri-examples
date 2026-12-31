@@ -10,17 +10,21 @@
     "jsr:@colibri/core@0.30": "0.30.0",
     "jsr:@colibri/core@1.3.1": "1.3.1",
     "jsr:@colibri/core@1.4.0": "1.4.0",
+    "jsr:@colibri/core@3.0.2": "3.0.2",
     "jsr:@colibri/core@^1.1.0": "1.1.0",
+    "jsr:@colibri/core@^3.0.2": "3.0.2",
     "jsr:@colibri/identicon@~0.1.3": "0.1.3",
     "jsr:@colibri/plugin-channel-accounts@~0.2.15": "0.2.15",
     "jsr:@colibri/plugin-fee-bump@~0.10.5": "0.10.5",
     "jsr:@colibri/plugin-sep29@~0.1.1": "0.1.1",
     "jsr:@colibri/rpc-streamer@0.4": "0.4.0",
     "jsr:@colibri/test-tooling@1.1.0": "1.1.0",
+    "jsr:@colibri/test-tooling@3.1.0": "3.1.0",
     "jsr:@colibri/test-tooling@~0.3.1": "0.3.1",
     "jsr:@colibri/webauth@~0.2.3": "0.2.3",
     "jsr:@fifo/convee@1.0.0": "1.0.0",
     "jsr:@fifo/convee@2.1.0": "2.1.0",
+    "jsr:@fifo/convee@2.4.1": "2.4.1",
     "jsr:@std/assert@*": "1.0.19",
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/assert@^1.0.17": "1.0.19",
@@ -38,7 +42,9 @@
     "jsr:@std/text@~1.0.7": "1.0.19",
     "jsr:@std/toml@^1.0.11": "1.0.11",
     "npm:@stellar/stellar-sdk@17.0.1": "17.0.1",
+    "npm:@stellar/stellar-sdk@17.5.0": "17.5.0",
     "npm:@stellar/stellar-sdk@^17.0.1": "17.0.1",
+    "npm:@stellar/stellar-sdk@^17.2.1": "17.5.0",
     "npm:@types/node@*": "24.2.0",
     "npm:chalk@^5.3.0": "5.6.2",
     "npm:dockerode@3.3.3": "3.3.3",
@@ -121,6 +127,14 @@
         "npm:@stellar/stellar-sdk@^17.0.1"
       ]
     },
+    "@colibri/core@3.0.2": {
+      "integrity": "5ca771642b178cfc8fd5c2d3b3544366c716617c22b59d9d15b21d02ad088470",
+      "dependencies": [
+        "jsr:@fifo/convee@2.4.1",
+        "jsr:@std/toml",
+        "npm:@stellar/stellar-sdk@^17.2.1"
+      ]
+    },
     "@colibri/identicon@0.1.3": {
       "integrity": "3de1cc475119631b3238aef125abca05562b7cfaf8bd25e2e17c546617b058ad",
       "dependencies": [
@@ -176,6 +190,16 @@
         "npm:dockerode"
       ]
     },
+    "@colibri/test-tooling@3.1.0": {
+      "integrity": "d8f61197802ec043822ba24bee2d0827fa8b8fbc2598ec37cc673e624ac8d3a1",
+      "dependencies": [
+        "jsr:@colibri/core@^3.0.2",
+        "jsr:@fifo/convee@2.4.1",
+        "jsr:@std/testing",
+        "npm:@stellar/stellar-sdk@^17.2.1",
+        "npm:dockerode"
+      ]
+    },
     "@colibri/webauth@0.2.3": {
       "integrity": "007b6779c203f2e14d7248fdfe38bb06fda3dd16772975ef14614faef8516a25",
       "dependencies": [
@@ -188,6 +212,9 @@
     },
     "@fifo/convee@2.1.0": {
       "integrity": "02f0943f43087b30c1c6cdf767ead95e099549dde070dd3486d51311b36ff88b"
+    },
+    "@fifo/convee@2.4.1": {
+      "integrity": "c166366d8c78f93ac0ccfc1ca270c11691a1b928bd3cfcd89dfd5fe753f45cad"
     },
     "@std/assert@1.0.19": {
       "integrity": "eaada96ee120cb980bc47e040f82814d786fe8162ecc53c91d8df60b8755991e",
@@ -266,12 +293,30 @@
         "@noble/hashes",
         "@stellar/js-xdr",
         "@types/json-schema",
-        "axios",
+        "axios@1.18.0",
         "bignumber.js",
         "commander",
         "eventsource",
         "feaxios",
-        "smol-toml",
+        "smol-toml@1.8.0",
+        "uint8array-extras"
+      ],
+      "bin": true
+    },
+    "@stellar/stellar-sdk@17.5.0": {
+      "integrity": "sha512-jjxOLZOC/7EPK2ck8IRA5SpZzE4rqPeB7SwsPmzHwOw8rFDJY8v26ovMJTLcCXsbp9spvqqYkJrkGQSxTyhbWg==",
+      "dependencies": [
+        "@exodus/bytes",
+        "@noble/ed25519",
+        "@noble/hashes",
+        "@stellar/js-xdr",
+        "@types/json-schema",
+        "axios@1.20.0",
+        "bignumber.js",
+        "commander",
+        "eventsource",
+        "feaxios",
+        "smol-toml@1.9.1",
         "uint8array-extras"
       ],
       "bin": true
@@ -302,6 +347,15 @@
     },
     "axios@1.18.0": {
       "integrity": "sha512-E32NzpYKp++W7XRe52rHiXV2ehxmh3wbdgO7MHeFM+vqxLBYHzt0ElkiImtOBxtOmyp0yoC8C6uESVV84Y2/hw==",
+      "dependencies": [
+        "follow-redirects",
+        "form-data",
+        "https-proxy-agent",
+        "proxy-from-env"
+      ]
+    },
+    "axios@1.20.0": {
+      "integrity": "sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==",
       "dependencies": [
         "follow-redirects",
         "form-data",
@@ -586,6 +640,9 @@
     "smol-toml@1.8.0": {
       "integrity": "sha512-kCZr2V3ch9i00x8zXRhjUNVcjG9ijES5dDudkXvUVCT5QlJNQWElSJdZqyPemffHoLNUYwOcou0Fy+ojN0uHSQ=="
     },
+    "smol-toml@1.9.1": {
+      "integrity": "sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ=="
+    },
     "split-ca@1.0.1": {
       "integrity": "sha512-Q5thBSxp5t8WPTTJQS59LrGqOZqOsrhDGDVm8azCqIBjSBd7nd9o2PM+mDulQQkh8h//4U6hFZnc/mul8t5pWQ=="
     },
@@ -692,6 +749,13 @@
           "npm:chalk@^5.3.0"
         ]
       },
+      "examples/quickstart": {
+        "dependencies": [
+          "jsr:@colibri/core@3.0.2",
+          "jsr:@colibri/test-tooling@3.1.0",
+          "npm:@stellar/stellar-sdk@17.5.0"
+        ]
+      },
       "examples/resources": {
         "dependencies": [
           "jsr:@colibri/core@1.4.0",
@@ -703,6 +767,13 @@
           "jsr:@colibri/core@0.30",
           "npm:@stellar/stellar-sdk@^17.0.1",
           "npm:chalk@^5.3.0"
+        ]
+      },
+      "examples/stellar-test-ledger": {
+        "dependencies": [
+          "jsr:@colibri/core@3.0.2",
+          "jsr:@colibri/test-tooling@3.1.0",
+          "npm:@stellar/stellar-sdk@17.5.0"
         ]
       },
       "examples/test-recorder": {

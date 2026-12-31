@@ -36,17 +36,28 @@ cd getting-started/native-payment
 deno task payment
 ```
 
-Transaction and authentication lessons use **Testnet**, disposable generated
-keys, and Friendbot test XLM where funding is needed. The existing
-event-streamer lessons and Mainnet SEP-41 inspection only READ public Mainnet
-data and never sign or submit transactions. Do not insert production keys or
-replace Testnet with Mainnet in transaction lessons. Public endpoints and
-Testnet state may change or reset.
+Public transaction and authentication lessons use **Testnet**, disposable keys,
+and Friendbot test XLM where funding is needed. The existing event-streamer
+lessons and Mainnet SEP-41 inspection only READ public Mainnet data and never
+sign or submit transactions. Do not insert production keys or replace Testnet
+with Mainnet in transaction lessons. Public endpoints and Testnet state may
+change or reset.
 
 Contract lessons include Wasm artifacts, so normal runs need no Rust or Stellar
 CLI. Rebuild commands are optional and require Rust, the wasm32v1-none target,
-and a compatible Stellar CLI. Docker is needed only for the local-ledger and
-build-verification lessons, not for delegated signers or SEP-45.
+and a compatible Stellar CLI. Docker is needed only for the Quickstart and
+build-verification lessons.
+
+From the repository root, try the
+[Stellar Test Ledger payment](examples/stellar-test-ledger/payment.ts) in
+memory. The [walkthrough](examples/stellar-test-ledger/README.md) shows how to
+control time, fork a ledger and restore an archived contract. The Testnet and
+Mainnet presets copy settings and keep transactions local.
+
+```sh
+cd examples/stellar-test-ledger
+deno task payment
+```
 
 Dependencies are declared by the Deno workspace and locked in deno.lock. Each
 lesson records its required Colibri versions; generated bindings use Core 1.1.
@@ -112,7 +123,8 @@ or production authentication policies.
 | Lesson                                                          | What you learn                                                                           |
 | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [Test recorder](examples/test-recorder/README.md)               | Real Testnet tests with silent recording, console summaries, JSON, and standalone HTML   |
-| [Local test ledger](examples/stellar-test-ledger/README.md)     | Direct Docker-backed test setup, plus optional reusable-ledger/logging tasks             |
+| [Stellar Test Ledger](examples/stellar-test-ledger/README.md)   | Test clients in memory, fork state, replay payments and restore archived contracts       |
+| [Quickstart](examples/quickstart/README.md)                     | Docker-backed integration tests and reusable local networks with service logs            |
 | [Build verification](examples/build-verification/README.md)     | GitHub out-of-band rebuild, strict SEP-58 Testnet target, JSR CLI summary/evidence       |
 | [Contract metadata](examples/contract-metadata/README.md)       | Declared SEP claims versus independent structural interface matching                     |
 | [SEP-41 compatibility](examples/sep41-compliance/README.md)     | Fetch deployed Wasm on Mainnet or Testnet; inspect claims and versioned token interfaces |
@@ -130,9 +142,9 @@ deno task fmt:check
 
 The check task first generates the ignored package for the bindings lesson, then
 type-checks the examples. These commands do not submit transactions. To exercise
-behavior, run the individual lessons. The local-test-ledger and test-recorder
-subprojects contain tests because those lessons explicitly teach testing. The
-recorder lesson requires Deno 2.9.6+ and uses real public Testnet endpoints.
+behavior, run the individual lessons. Stellar Test Ledger, Quickstart and the
+test recorder include tests to teach specific testing techniques. The recorder
+lesson requires Deno 2.9.6+ and uses real public Testnet endpoints.
 
 ## Contributing a lesson
 
